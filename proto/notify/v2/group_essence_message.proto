@@ -1,0 +1,17 @@
+syntax = "proto2";
+
+package notify.v2;
+
+message EssenceMessage {
+  optional int64 group_uin = 1;
+  optional uint64 msg_sequence = 2;
+  optional uint32 random = 3;
+  optional uint32 set_flag = 4;
+  optional uint32 member_uin = 5;
+  optional uint32 operator_uin = 6;
+  optional uint32 time_stamp = 7;
+  optional uint64 msg_sequence2 = 8;
+  optional string operator_nick_name = 9;
+  optional string member_nick_name = 10;
+  optional uint32 set_flag2 = 11;
+}

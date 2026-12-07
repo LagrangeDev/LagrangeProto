@@ -1,0 +1,27 @@
+syntax = "proto2";
+
+package notify.v2;
+
+message GroupReactionData0 {
+  optional GroupReactionData1 data = 1;
+}
+
+message GroupReactionData1 {
+  optional GroupReactionData2 data = 1;
+}
+
+message GroupReactionData2 {
+  optional GroupReactionTarget target = 2;
+  optional GroupReactionData3 data = 3;
+}
+
+message GroupReactionTarget {
+  optional uint64 sequence = 1;
+}
+
+message GroupReactionData3 {
+  optional string code = 1;
+  optional uint32 current_count = 3;
+  optional string operator_uid = 4;
+  optional uint32 type = 5;
+}

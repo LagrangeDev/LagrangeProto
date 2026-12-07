@@ -1,0 +1,18 @@
+syntax = "proto2";
+
+package notify.v2;
+
+message FriendRecall {
+  optional FriendRecallInfo info = 1;
+}
+
+message FriendRecallInfo {
+  optional string from_uid = 1;
+  optional string to_uid = 2;
+  optional FriendRecallTipInfo tip_info = 13;
+  optional int64 sequence = 20;
+}
+
+message FriendRecallTipInfo {
+  optional string tip = 2;
+}

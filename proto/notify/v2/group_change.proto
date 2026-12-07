@@ -1,0 +1,25 @@
+syntax = "proto2";
+
+package notify.v2;
+
+message GroupChange {
+  optional uint32 group_uin = 1;
+  optional uint32 flag = 2;
+  optional string member_uid = 3;
+  optional uint32 type = 4;
+  optional bytes operator = 5;
+  optional uint32 field6 = 6;
+  optional bytes field7 = 7;
+}
+
+message OperatorInfo {
+  optional OperatorField1 operator = 1;
+}
+
+message OperatorField1 {
+  optional string uid = 1;
+  optional uint32 field2 = 2;
+  optional bytes field3 = 3;
+  optional uint32 field4 = 4;
+  optional bytes field5 = 5;
+}

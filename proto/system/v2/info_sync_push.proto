@@ -1,0 +1,65 @@
+syntax = "proto2";
+
+package system.v2;
+
+import "message/v2/nt_message.proto";
+
+message InfoSyncPush {
+  optional uint32 result = 1;
+  optional string err_msg = 2;
+  optional uint32 push_flag = 3;
+  optional uint32 push_seq = 4;
+  optional uint32 retry_flag = 5;
+  repeated GroupNode group_nodes = 6;
+  optional GroupSystemNotifications notifications = 7;
+  optional SystemNotifications sys_notifications = 8;
+  optional uint32 use_init_cache_data = 10;
+  optional GuildNode guild_nodes = 11;
+  optional uint32 discuss_list_flag = 12;
+  optional uint32 roam_msg_optimize_flag = 13;
+  optional uint32 group_guild_flag = 14;
+}
+
+message GroupNode {
+  optional uint64 group_code = 1;
+  optional uint64 group_seq = 2;
+  optional uint64 read_msg_seq = 3;
+  optional uint64 mask = 4;
+  optional uint64 longest_msg_time = 5;
+  optional bool has_message = 6;
+  optional uint64 latest_msg_time = 8;
+  optional string peer_name = 9;
+  optional uint64 longest_msg_seq = 10;
+  optional uint64 uin_flag_ex2 = 11;
+  optional uint32 important_msg_latest_seq = 12;
+  optional uint32 group_max_event_seq = 13;
+  optional uint32 random = 14;
+  optional uint32 need_to_check_seq_on_aio_open = 15;
+}
+
+message GuildNode {
+  optional uint64 peer_id = 1;
+}
+
+message GroupSystemNotifications {
+  repeated GroupSystemNotificationsInfo infos = 3;
+}
+
+message SystemNotifications {
+  repeated SystemNotificationsInfo infos = 4;
+}
+
+message GroupSystemNotificationsInfo {
+  optional int64 group_code = 3;
+  optional uint32 start_seq = 4;
+  optional uint32 end_seq = 5;
+  repeated message.v2.CommonMessage messages = 6;
+  optional int64 last_speak_timestamp = 8;
+}
+
+message SystemNotificationsInfo {
+  optional int64 peer_uin = 1;
+  optional string peer_uid = 2;
+  optional int64 last_speak_timestamp = 5;
+  repeated message.v2.CommonMessage messages = 8;
+}

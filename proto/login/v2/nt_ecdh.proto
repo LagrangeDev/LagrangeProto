@@ -1,0 +1,35 @@
+syntax = "proto2";
+
+package login.v2;
+
+message KeyExchangeRequest {
+  optional bytes public_key = 1;
+  optional uint32 type = 2;
+  optional bytes secret = 3;
+  optional int64 timestamp = 4;
+  optional bytes verify_hash = 5;
+}
+
+message KeyExchangeResponse {
+  optional bytes secret = 1;
+  optional bytes field2 = 2;
+  optional bytes public_key = 3;
+}
+
+message KeyExchangeRequestBuf {
+  optional string uin = 1;
+  optional bytes guid = 2;
+}
+
+message KeyExchangeResponseSecret {
+  optional bytes session_key = 1;
+  optional bytes session_ticket = 2;
+  optional uint32 expiration = 3;
+}
+
+message NTLoginForwardRequest {
+  optional bytes session_ticket = 1;
+  optional bytes buffer = 3;
+  optional uint32 type = 4;
+  optional bytes sec_buffer = 5;
+}

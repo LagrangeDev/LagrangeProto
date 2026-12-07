@@ -1,0 +1,41 @@
+syntax = "proto2";
+
+package service.v2;
+
+message FetchStrangerByUidRequest {
+  optional string uid = 1;
+  repeated FetchStrangerRequestKey keys = 3;
+}
+
+message FetchStrangerByUinRequest {
+  optional int64 uin = 1;
+  repeated FetchStrangerRequestKey keys = 3;
+}
+
+message FetchStrangerRequestKey {
+  optional uint64 key = 1;
+}
+
+message FetchStrangerResponse {
+  optional FetchStrangerResponseBody body = 1;
+}
+
+message FetchStrangerResponseBody {
+  optional FetchStrangerResponseProperties properties = 2;
+  optional uint32 uin = 3;
+}
+
+message FetchStrangerResponseProperties {
+  repeated FetchStrangerResponseNumberProperties number_properties = 1;
+  repeated FetchStrangerResponseBytesProperties bytes_properties = 2;
+}
+
+message FetchStrangerResponseNumberProperties {
+  optional uint64 key = 1;
+  optional uint64 value = 2;
+}
+
+message FetchStrangerResponseBytesProperties {
+  optional uint64 key = 1;
+  optional bytes value = 2;
+}

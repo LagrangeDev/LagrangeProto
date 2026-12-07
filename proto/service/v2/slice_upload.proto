@@ -1,0 +1,51 @@
+syntax = "proto2";
+
+package service.v2;
+
+message ReqBody {
+  optional uint32 field1 = 1;
+  optional uint32 app_id = 2;
+  optional uint64 upload_id = 3;
+  optional SliceUploadReq slice_upload = 107;
+}
+
+message SliceUploadReq {
+  optional string file_uuid = 1;
+  optional string u_key = 2;
+  optional uint64 range_start = 3;
+  optional uint64 range_end = 4;
+  optional bytes range_sha1 = 5;
+  optional CumulateSha1 cumulate_sha1 = 6;
+  optional bytes file_range_data = 7;
+  optional uint32 storage_ext_type = 100;
+  optional bytes storage_ext_value = 101;
+}
+
+message CumulateSha1 {
+  repeated bytes sha1 = 1;
+}
+
+message RspBody {
+  optional uint32 field1 = 1;
+  optional uint32 app_id = 2;
+  optional uint64 upload_id = 3;
+  optional int32 error_code = 4;
+  optional string error_message = 5;
+  optional bool retryable = 6;
+  optional uint32 retry_type = 7;
+  optional uint64 retry_gap_ms = 8;
+  optional SliceUploadRsp slice_upload = 107;
+}
+
+message SliceUploadRsp {
+  optional string field1 = 1;
+  optional string field2 = 2;
+  optional uint64 field3 = 3;
+  optional uint64 field4 = 4;
+  optional bytes slice_bitmap = 5;
+  optional float progress = 6;
+  optional string new_u_key = 7;
+  optional bool u_key_changed = 8;
+  optional uint32 storage_ext_type = 100;
+  optional bytes storage_ext_value = 101;
+}

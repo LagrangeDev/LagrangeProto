@@ -1,0 +1,29 @@
+syntax = "proto2";
+
+package service.v2;
+
+message F90ReqBody {
+  optional uint64 group_code = 1;
+  optional uint64 seq = 2;
+  optional uint64 random = 3;
+  optional uint64 app_id = 4;
+}
+
+message F90RspBody {
+  optional F90Info info = 1;
+}
+
+message F90Info {
+  optional uint64 group_code = 1;
+  optional uint64 seq = 2;
+  optional uint32 random = 3;
+  optional uint64 uin = 4;
+  optional string nickname = 5;
+  optional string title = 6;
+  optional string jump_url = 7;
+  optional string icon_url = 8;
+  optional uint32 create_time = 9;
+  optional string app_name = 10;
+  optional uint64 app_id = 11;
+  optional uint32 msg_type = 12;
+}

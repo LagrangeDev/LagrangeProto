@@ -1,0 +1,19 @@
+syntax = "proto2";
+
+package system.v2;
+
+message ThirdPartyLoginResponse {
+  optional uint64 seq = 1;
+  optional RespCommonInfo common_info = 9;
+}
+
+message RespCommonInfo {
+  optional uint32 need_verify_scenes = 10;
+  optional RspNT rsp_nt = 11;
+  optional uint32 a1_seq = 12;
+}
+
+message RspNT {
+  optional string uid = 1;
+  optional bytes ua2 = 2;
+}

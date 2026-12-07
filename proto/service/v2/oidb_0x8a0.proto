@@ -1,0 +1,40 @@
+syntax = "proto2";
+
+package service.v2;
+
+message D8A0ReqBody {
+  optional uint64 opt_uint64_group_code = 1;
+  repeated KickMemberInfo rpt_msg_kick_list = 2;
+  repeated uint64 rpt_kick_list = 3;
+  optional uint32 uint32_kick_flag = 4;
+  optional bytes bytes_kick_msg = 5;
+}
+
+message D8A0RspBody {
+  optional uint64 opt_uint64_group_code = 1;
+  repeated KickResult rpt_msg_kick_result = 2;
+}
+
+message KickMemberInfo {
+  optional uint32 opt_uint32_operate = 1;
+  optional uint64 opt_uint64_member_uin = 2;
+  optional uint32 opt_uint32_flag = 3;
+  optional bytes opt_bytes_msg = 4;
+}
+
+message KickResult {
+  optional uint32 opt_uint32_result = 1;
+  optional uint64 opt_uint64_member_uin = 2;
+}
+
+message D8A01ReqBody {
+  optional uint64 group_uin = 1;
+  optional string target_uid = 3;
+  optional bool reject_add_request = 4;
+  optional string reason = 5;
+}
+
+message D8A01RspBody {
+  optional uint64 group_uin = 1;
+  optional string error_msg = 2;
+}

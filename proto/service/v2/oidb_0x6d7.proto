@@ -1,0 +1,74 @@
+syntax = "proto2";
+
+package service.v2;
+
+import "message/v2/group_file.proto";
+
+message CreateFolderReqBody {
+  optional uint64 uint64_group_code = 1;
+  optional uint32 uint32_app_id = 2;
+  optional string str_parent_folder_id = 3;
+  optional string str_folder_name = 4;
+}
+
+message CreateFolderRspBody {
+  optional int64 int32_ret_code = 1;
+  optional string str_ret_msg = 2;
+  optional string str_client_wording = 3;
+  optional message.v2.FolderInfo folder_info = 4;
+}
+
+message DeleteFolderReqBody {
+  optional uint64 uint64_group_code = 1;
+  optional uint32 uint32_app_id = 2;
+  optional string str_folder_id = 3;
+}
+
+message DeleteFolderRspBody {
+  optional int64 int32_ret_code = 1;
+  optional string str_ret_msg = 2;
+  optional string str_client_wording = 3;
+}
+
+message MoveFolderReqBody {
+  optional uint64 uint64_group_code = 1;
+  optional uint32 uint32_app_id = 2;
+  optional string str_folder_id = 3;
+  optional string str_parent_folder_id = 4;
+  optional string str_dest_folder_id = 5;
+}
+
+message MoveFolderRspBody {
+  optional int64 int32_ret_code = 1;
+  optional string str_ret_msg = 2;
+  optional string str_client_wording = 3;
+  optional message.v2.FolderInfo folder_info = 4;
+}
+
+message RenameFolderReqBody {
+  optional uint64 uint64_group_code = 1;
+  optional uint32 uint32_app_id = 2;
+  optional string str_folder_id = 3;
+  optional string str_new_folder_name = 4;
+}
+
+message RenameFolderRspBody {
+  optional int64 int32_ret_code = 1;
+  optional string str_ret_msg = 2;
+  optional string str_client_wording = 3;
+  optional message.v2.FolderInfo folder_info = 4;
+}
+
+message D6D7ReqBody {
+  optional CreateFolderReqBody create_folder_req = 1;
+  optional DeleteFolderReqBody delete_folder_req = 2;
+  optional RenameFolderReqBody rename_folder_req = 3;
+  optional MoveFolderReqBody move_folder_req = 4;
+}
+
+message D6D7RspBody {
+  optional CreateFolderRspBody create_folder_rsp = 1;
+  optional DeleteFolderRspBody delete_folder_rsp = 2;
+  optional RenameFolderRspBody rename_folder_rsp = 3;
+  optional MoveFolderRspBody move_folder_rsp = 4;
+}

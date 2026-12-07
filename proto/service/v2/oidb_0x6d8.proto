@@ -1,0 +1,136 @@
+syntax = "proto2";
+
+package service.v2;
+
+import "message/v2/group_file.proto";
+
+message D6D8ReqBody {
+  optional GetFileInfoReqBody file_info_req = 1;
+  optional GetFileListReqBody file_list_info_req = 2;
+  optional GetFileCountReqBody group_file_cnt_req = 3;
+  optional GetSpaceReqBody group_space_req = 4;
+  optional GetFilePreviewReqBody file_preview_req = 5;
+}
+
+message D6D8RspBody {
+  optional GetFileInfoRspBody file_info_rsp = 1;
+  optional GetFileListRspBody file_list_info_rsp = 2;
+  optional GetFileCountRspBody group_file_cnt_rsp = 3;
+  optional GetSpaceRspBody group_space_rsp = 4;
+  optional GetFilePreviewRspBody file_preview_rsp = 5;
+}
+
+message FileTimeStamp {
+  optional uint32 uint32_upload_time = 1;
+  optional string str_file_id = 2;
+}
+
+message GetFileInfoReqBody {
+  optional uint64 uint64_group_code = 1;
+  optional uint32 uint32_app_id = 2;
+  optional uint32 uint32_bus_id = 3;
+  optional string str_file_id = 4;
+  optional uint32 uint32_field_flag = 5;
+}
+
+message GetFileInfoRspBody {
+  optional int32 int32_ret_code = 1;
+  optional string str_ret_msg = 2;
+  optional string str_client_wording = 3;
+  optional message.v2.FileInfo file_info = 4;
+}
+
+message GetFileListReqBody {
+  optional uint64 uint64_group_code = 1;
+  optional uint32 uint32_app_id = 2;
+  optional string str_folder_id = 3;
+  optional FileTimeStamp start_timestamp = 4;
+  optional uint32 uint32_file_count = 5;
+  optional FileTimeStamp max_timestamp = 6;
+  optional uint32 uint32_all_file_count = 7;
+  optional uint32 uint32_req_from = 8;
+  optional uint32 uint32_sort_by = 9;
+  optional uint32 uint32_filter_code = 10;
+  optional uint64 uint64_uin = 11;
+  optional uint32 uint32_field_flag = 12;
+  optional uint32 uint32_start_index = 13;
+  optional bytes bytes_context = 14;
+  optional uint32 uint32_client_version = 15;
+  optional uint32 uint32_white_list = 16;
+  optional uint32 uint32_sort_order = 17;
+  optional uint32 uint32_show_onlinedoc_folder = 18;
+}
+
+message GetFileListRspBody {
+  optional int32 int32_ret_code = 1;
+  optional string str_ret_msg = 2;
+  optional string str_client_wording = 3;
+  optional bool bool_is_end = 4;
+  repeated GetFileListRspBodyItem rpt_item_list = 5;
+  optional FileTimeStamp msg_max_timestamp = 6;
+  optional uint32 uint32_all_file_count = 7;
+  optional uint32 uint32_filter_code = 8;
+  optional bool bool_safe_check_flag = 11;
+  optional uint32 uint32_safe_check_res = 12;
+  optional uint32 uint32_next_index = 13;
+  optional bytes bytes_context = 14;
+  optional uint32 uint32_role = 15;
+  optional uint32 uint32_open_flag = 16;
+}
+
+message GetFileCountReqBody {
+  optional uint64 uint64_group_code = 1;
+  optional uint32 uint32_app_id = 2;
+  optional uint32 uint32_bus_id = 3;
+}
+
+message GetFileCountRspBody {
+  optional int32 int32_ret_code = 1;
+  optional string str_ret_msg = 2;
+  optional string str_client_wording = 3;
+  optional uint32 uint32_all_file_count = 4;
+  optional bool bool_file_too_many = 5;
+  optional uint32 uint32_limit_count = 6;
+  optional bool bool_is_full = 7;
+}
+
+message GetSpaceReqBody {
+  optional uint64 uint64_group_code = 1;
+  optional uint32 uint32_app_id = 2;
+}
+
+message GetSpaceRspBody {
+  optional int32 int32_ret_code = 1;
+  optional string str_ret_msg = 2;
+  optional string str_client_wording = 3;
+  optional uint64 uint64_total_space = 4;
+  optional uint64 uint64_used_space = 5;
+  optional bool bool_all_upload = 6;
+}
+
+message GetFilePreviewReqBody {
+  optional uint64 uint64_group_code = 1;
+  optional uint32 uint32_app_id = 2;
+  optional uint32 uint32_bus_id = 3;
+  optional string str_file_id = 4;
+}
+
+message GetFilePreviewRspBody {
+  optional int32 int32_ret_code = 1;
+  optional string str_ret_msg = 2;
+  optional string str_client_wording = 3;
+  optional uint32 int32_server_ip = 4;
+  optional uint32 int32_server_port = 5;
+  optional string str_download_dns = 6;
+  optional bytes bytes_download_url = 7;
+  optional string str_cookie_val = 8;
+  optional bytes bytes_reserved_field = 9;
+  optional bytes str_download_dns_https = 10;
+  optional uint32 uint32_preview_port_https = 11;
+}
+
+message GetFileListRspBodyItem {
+  optional uint32 uint32_type = 1;
+  optional message.v2.FolderInfo folder_info = 2;
+  optional message.v2.FileInfo file_info = 3;
+}

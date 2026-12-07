@@ -1,0 +1,78 @@
+syntax = "proto2";
+
+package message.v2;
+
+message FeedsInfo {
+  optional uint32 bus_id = 1;
+  optional string file_id = 2;
+  optional uint32 msg_random = 3;
+  optional bytes ext = 4;
+  optional uint32 feed_flag = 5;
+}
+
+message FeedsResult {
+  optional int32 ret_code = 1;
+  optional string detail = 2;
+  optional string file_id = 3;
+  optional uint32 bus_id = 4;
+  optional uint32 dead_time = 5;
+}
+
+message FileInfo {
+  optional string file_id = 1;
+  optional string file_name = 2;
+  optional uint64 file_size = 3;
+  optional uint32 bus_id = 4;
+  optional uint64 uploaded_size = 5;
+  optional uint32 upload_time = 6;
+  optional uint32 dead_time = 7;
+  optional uint32 modify_time = 8;
+  optional uint32 download_times = 9;
+  optional bytes sha = 10;
+  optional bytes sha3 = 11;
+  optional bytes md5 = 12;
+  optional string local_path = 13;
+  optional string uploader_name = 14;
+  optional uint64 uploader_uin = 15;
+  optional string parent_folder_id = 16;
+  optional uint32 safe_type = 17;
+  optional bytes file_blob_ext = 20;
+  optional uint64 owner_uin = 21;
+  optional string feed_id = 22;
+  optional bytes reserved_field = 23;
+}
+
+message FileInfoTmem {
+  optional uint64 group_code = 1;
+  repeated FileInfo files = 2;
+}
+
+message FileItem {
+  optional uint32 type = 1;
+  optional FolderInfo folder_info = 2;
+  optional FileInfo file_info = 3;
+}
+
+message FolderInfo {
+  optional string folder_id = 1;
+  optional string parent_folder_id = 2;
+  optional string folder_name = 3;
+  optional uint32 create_time = 4;
+  optional uint32 modify_time = 5;
+  optional uint64 create_uin = 6;
+  optional string creator_name = 7;
+  optional uint32 total_file_count = 8;
+  optional uint64 modify_uin = 9;
+  optional string modify_name = 10;
+  optional uint64 used_space = 11;
+}
+
+message FolderInfoItem {
+  optional uint64 group_code = 1;
+  repeated FolderInfo folders = 2;
+}
+
+message OverwriteInfo {
+  optional string file_id = 1;
+  optional uint32 download_times = 2;
+}

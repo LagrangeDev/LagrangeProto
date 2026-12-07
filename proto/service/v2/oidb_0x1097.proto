@@ -1,0 +1,9 @@
+syntax = "proto2";
+
+package service.v2;
+
+message D1097ReqBody {
+  optional int64 group_code = 1;
+}
+
+message D1097RspBody {}

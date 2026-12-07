@@ -1,0 +1,54 @@
+syntax = "proto2";
+
+package notify.v2;
+
+import "notify/v2/group_essence_message.proto";
+import "notify/v2/group_reaction.proto";
+import "notify/v2/group_recall.proto";
+import "notify/v2/group_recall_nudge.proto";
+
+message NotifyMessageBody {
+  optional uint32 notify_type = 1;
+  optional int64 group_uin = 4;
+  optional bytes event_param = 5;
+  optional GroupRecall recall = 11;
+  optional uint32 sub_type = 13;
+  optional string operator_uid = 21;
+  optional GeneralGrayTipInfo general_gray_tip = 26;
+  optional uint64 msg_sequence = 37;
+  optional uint32 field39 = 39;
+  optional GroupRecallNudge group_recall_nudge = 40;
+  optional GroupReactionData0 reaction = 44;
+  optional uint64 tips_seq_id = 50;
+  optional EssenceMessage essence_message = 33;
+}
+
+message GeneralGrayTipInfo {
+  optional uint64 busi_type = 1;
+  optional uint64 busi_id = 2;
+  optional uint32 ctrl_flag = 3;
+  optional uint32 c2_c_type = 4;
+  optional uint32 service_type = 5;
+  optional uint64 templ_id = 6;
+  repeated TemplParam msg_templ_param = 7;
+  optional string content = 8;
+  optional uint64 tips_seq_id = 10;
+  optional GrayTipMsgInfo msg_info = 100;
+}
+
+message GrayTipMsgInfo {
+  optional uint64 sequence = 6;
+}
+
+message TemplParam {
+  optional string name = 1;
+  optional string value = 2;
+}
+
+message FriendRecallPokeInfo {
+  optional string self_uid = 1;
+  optional string peer_uid = 2;
+  optional string operator_uid = 3;
+  optional uint64 busi_id = 4;
+  optional uint64 tips_seq_id = 5;
+}

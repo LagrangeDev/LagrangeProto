@@ -1,0 +1,25 @@
+syntax = "proto2";
+
+package notify.v2;
+
+message GroupRecall {
+  optional string operator_uid = 1;
+  repeated RecallMessage recall_messages = 3;
+  optional bytes user_def = 5;
+  optional int32 group_type = 6;
+  optional int32 op_type = 7;
+  optional GroupRecallTipInfo tip_info = 9;
+}
+
+message RecallMessage {
+  optional uint64 sequence = 1;
+  optional uint32 time = 2;
+  optional uint32 random = 3;
+  optional uint32 type = 4;
+  optional uint32 flag = 5;
+  optional string author_uid = 6;
+}
+
+message GroupRecallTipInfo {
+  optional string tip = 2;
+}

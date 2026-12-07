@@ -1,0 +1,44 @@
+syntax = "proto2";
+
+package service.v2;
+
+message C501ReqBody {
+  optional SubCmd0x501ReqBody req_body = 1281;
+}
+
+message C501RspBody {
+  optional SubCmd0x501RspBody rsp_body = 1281;
+}
+
+message SubCmd0x501ReqBody {
+  optional uint64 uin = 1;
+  optional uint32 idc_id = 2;
+  optional uint32 appid = 3;
+  optional uint32 login_sig_type = 4;
+  optional bytes login_sig_ticket = 5;
+  optional uint32 request_flag = 6;
+  repeated uint32 service_types = 7;
+  optional uint32 bid = 8;
+  optional int32 field9 = 9;
+  optional int32 field10 = 10;
+  optional int32 field11 = 11;
+  optional string version = 15;
+}
+
+message SubCmd0x501RspBody {
+  optional bytes sig_session = 1;
+  optional bytes session_key = 2;
+  repeated SrvAddrs addrs = 3;
+}
+
+message SrvAddrs {
+  optional uint32 service_type = 1;
+  repeated IpAddr addrs = 2;
+}
+
+message IpAddr {
+  optional uint32 type = 1;
+  optional fixed32 ip = 2;
+  optional uint32 port = 3;
+  optional uint32 area = 4;
+}

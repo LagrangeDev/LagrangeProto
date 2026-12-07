@@ -1,0 +1,11 @@
+syntax = "proto2";
+
+package system.v2;
+
+import "system/v2/sso_info_sync.proto";
+
+message SsoUnregister {
+  optional int32 reg_type = 1;
+  optional DeviceInfo device_info = 2;
+  optional int32 user_trigger = 3;
+}

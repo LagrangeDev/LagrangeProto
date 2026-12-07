@@ -1,0 +1,68 @@
+syntax = "proto2";
+
+package service.v2;
+
+message FetchGroupMembersRequest {
+  optional int64 group_uin = 1;
+  optional uint32 field2 = 2;
+  optional uint32 field3 = 3;
+  optional FetchGroupMembersRequestBody body = 4;
+  optional bytes cookie = 15;
+}
+
+message FetchGroupMembersRequestBody {
+  optional bool member_name = 10;
+  optional bool member_card = 11;
+  optional bool level = 12;
+  optional bool field13 = 13;
+  optional bool field16 = 16;
+  optional bool special_title = 17;
+  optional bool field18 = 18;
+  optional bool field20 = 20;
+  optional bool field21 = 21;
+  optional bool join_timestamp = 100;
+  optional bool last_msg_timestamp = 101;
+  optional bool shut_up_timestamp = 102;
+  optional bool field103 = 103;
+  optional bool field104 = 104;
+  optional bool field105 = 105;
+  optional bool field106 = 106;
+  optional bool permission = 107;
+  optional bool field200 = 200;
+  optional bool field201 = 201;
+}
+
+message FetchGroupMembersResponse {
+  optional int64 group_uin = 1;
+  repeated FetchGroupMembersResponseMember members = 2;
+  optional uint32 member_count = 3;
+  optional uint32 member_list_change_seq = 5;
+  optional uint32 member_card_seq = 6;
+  optional bytes cookie = 15;
+}
+
+message FetchGroupMembersResponseMember {
+  optional FetchGroupMembersResponseId id = 1;
+  optional string member_name = 10;
+  optional string special_title = 17;
+  optional FetchGroupMembersResponseCard member_card = 11;
+  optional FetchGroupMembersResponseLevel level = 12;
+  optional uint32 join_timestamp = 100;
+  optional uint32 last_msg_timestamp = 101;
+  optional uint32 shut_up_timestamp = 102;
+  optional uint32 permission = 107;
+}
+
+message FetchGroupMembersResponseId {
+  optional string uid = 2;
+  optional uint32 uin = 4;
+}
+
+message FetchGroupMembersResponseCard {
+  optional string member_card = 2;
+}
+
+message FetchGroupMembersResponseLevel {
+  repeated uint32 infos = 1;
+  optional uint32 level = 2;
+}

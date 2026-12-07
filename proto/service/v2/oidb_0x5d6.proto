@@ -1,0 +1,27 @@
+syntax = "proto2";
+
+package service.v2;
+
+message D5D6ReqBody {
+  optional uint32 uint32_seq = 1;
+  repeated SnsUpdateBuffer rpt_msg_update_buffer = 2;
+  optional uint32 uint32_domain = 3;
+}
+
+message D5D6RspBody {
+  optional uint32 uint32_seq = 1;
+  optional string str_wording = 2;
+}
+
+message SnsUpdateBuffer {
+  optional string uid = 1;
+  optional uint64 group_uin = 2;
+  repeated SnsUpdateItem rpt_msg_sns_update_item = 400;
+  repeated uint32 rpt_uint32_id_list = 401;
+}
+
+message SnsUpdateItem {
+  optional uint32 uint32_update_sns_type = 1;
+  optional bytes bytes_value = 2;
+  optional uint32 uint32_value_offset = 3;
+}

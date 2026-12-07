@@ -1,0 +1,77 @@
+syntax = "proto2";
+
+package service.v2;
+
+enum D8FCReqBodyCardNameElemCardType {
+  D8FC_REQ_BODY_CARD_NAME_ELEM_CARD_TYPE_UNSPECIFIED = 0;
+  D8FC_REQ_BODY_CARD_NAME_ELEM_CARD_TYPE_TEXT = 1;
+  D8FC_REQ_BODY_CARD_NAME_ELEM_CARD_TYPE_XC = 2;
+}
+
+message D8FCReqBody {
+  optional int64 group_code = 1;
+  optional uint32 show_flag = 2;
+  repeated D8FCReqBodyMemberInfo mem_level_info = 3;
+  repeated D8FCReqBodyLevelName level_names = 4;
+  optional uint32 update_time = 5;
+  optional uint32 office_mode = 6;
+  optional uint32 group_open_appid = 7;
+  optional D8FCReqBodyClientInfo client = 8;
+  optional bytes auth_key = 9;
+  repeated D8FCReqBodyLevelName level_names_new = 10;
+}
+
+message D8FCRspBody {
+  optional int64 group_code = 1;
+  optional string err_info = 2;
+  optional bytes cool_group_card_rsp = 3;
+}
+
+message D8FCReqBodyCardNameElem {
+  optional D8FCReqBodyCardNameElemCardType type = 1;
+  optional bytes value = 2;
+}
+
+message D8FCReqBodyClientInfo {
+  optional uint32 implat = 1;
+  optional string client_ver = 2;
+}
+
+message D8FCReqBodyLevelName {
+  optional uint32 level = 1;
+  optional string name = 2;
+}
+
+message D8FCReqBodyRichCardNameElem {
+  optional bytes ctrl = 1;
+  optional bytes text = 2;
+}
+
+message D8FCReqBodyCommCardNameBuf {
+  repeated D8FCReqBodyRichCardNameElem rich_card_name = 1;
+  optional uint32 cool_id = 2;
+}
+
+message D8FCReqBodyMemberInfo {
+  optional string uid = 1;
+  optional uint32 point = 2;
+  optional uint32 active_key = 3;
+  optional uint32 level = 4;
+  optional bytes special_title = 5;
+  optional uint32 special_title_expire_time = 6;
+  optional bytes uin_name = 7;
+  optional bytes member_card_name = 8;
+  optional bytes phone = 9;
+  optional bytes email = 10;
+  optional bytes remark = 11;
+  optional uint32 gender = 12;
+  optional bytes job = 13;
+  optional uint32 tribe_level = 14;
+  optional uint32 tribe_point = 15;
+  repeated D8FCReqBodyCardNameElem rich_card_name = 16;
+  optional bytes comm_rich_card_name = 17;
+  optional uint32 ringtone_id = 18;
+  optional bytes group_honor = 19;
+  optional uint32 cmduin_flag_ex3_grocery = 20;
+  optional uint32 cmduin_flag_ex3_mask = 21;
+}
