@@ -1,0 +1,62 @@
+syntax = "proto2";
+
+package service.v2;
+
+message FileUploadExt {
+  optional int32 unknown1 = 1;
+  optional int32 unknown2 = 2;
+  optional int32 unknown3 = 3;
+  optional FileUploadEntry entry = 100;
+  optional int32 unknown200 = 200;
+}
+
+message FileUploadEntry {
+  optional ExcitingBusiInfo busi_buff = 100;
+  optional ExcitingFileEntry file_entry = 200;
+  optional ExcitingClientInfo client_info = 300;
+  optional ExcitingFileNameInfo file_name_info = 400;
+  optional ExcitingHostConfig host = 500;
+}
+
+message ExcitingBusiInfo {
+  optional int32 bus_id = 1;
+  optional int64 sender_uin = 100;
+  optional int64 receiver_uin = 200;
+  optional int64 group_code = 400;
+}
+
+message ExcitingFileEntry {
+  optional int64 file_size = 100;
+  optional bytes md5 = 200;
+  optional bytes check_key = 300;
+  optional bytes md510_m = 400;
+  optional bytes sha3 = 500;
+  optional string file_id = 600;
+  optional bytes upload_key = 700;
+}
+
+message ExcitingClientInfo {
+  optional int32 client_type = 100;
+  optional string app_id = 200;
+  optional int32 terminal_type = 300;
+  optional string client_ver = 400;
+  optional int32 unknown = 600;
+}
+
+message ExcitingFileNameInfo {
+  optional string file_name = 100;
+}
+
+message ExcitingHostConfig {
+  repeated ExcitingHostInfo hosts = 200;
+}
+
+message ExcitingHostInfo {
+  optional ExcitingUrlInfo url = 1;
+  optional uint32 port = 2;
+}
+
+message ExcitingUrlInfo {
+  optional int32 unknown = 1;
+  optional string host = 2;
+}

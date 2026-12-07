@@ -1,0 +1,74 @@
+syntax = "proto2";
+
+package service.v2;
+
+// buf:lint:ignore ENUM_VALUE_PREFIX
+enum PullMoment {
+  REINSTALL = 0;
+  RESTART_FIRST_AIO = 1;
+  LOGIN_APP = 2;
+  SINGEL_PULL_NOTIFY = 3;
+  TRIGGER_SPECIFIC_EMOJI_RANDOM_RESULT = 4;
+  GUILD_FIRST_HOME_PAGE = 5;
+}
+
+message PullRequest {
+  optional PullMoment pull_moment = 1;
+  optional uint32 pull_type = 2;
+  optional uint32 field3_native_zero = 3;
+  optional ExperimentInfo experiment = 4;
+}
+message ExperimentInfo {
+  optional string qqface_emoji_tab_exp_key = 1;
+}
+
+message PullResponse {
+  optional PanelResult normal_panel = 2;
+  optional PanelResult super_panel = 3;
+  optional PanelResult red_heart_panel = 4;
+}
+
+message PanelResult {
+  repeated SysEmojiGroup groups = 1;
+  optional DownloadInfo download_info = 2;
+}
+
+message SysEmojiGroup {
+  optional string group_name = 1;
+  repeated SysEmoji emojis = 2;
+  optional ExtButtonInfo ext_button = 3;
+  optional uint64 start_time = 4;
+  optional uint64 end_time = 5;
+  optional uint32 group_type = 6;
+}
+
+message SysEmoji {
+  optional string emoji_id = 1;
+  optional string describe = 2;
+  optional string qzone_code = 3;
+  optional uint32 qcid = 4;
+  optional uint32 emoji_type = 5;
+  optional uint32 ani_sticker_pack_id = 6;
+  optional uint32 ani_sticker_id = 7;
+  optional DownloadInfo download_info = 8; // Per-emoji ZIP URLs.
+  repeated string associate_words = 9;
+  optional bool is_hide = 10;
+  optional uint64 start_time = 11;
+  optional uint64 end_time = 12;
+  optional uint32 animation_width = 13;
+  optional uint32 animation_heigh = 14;
+  optional uint32 interact_sticker_pack_id = 15;
+  optional uint32 interact_sticker_id = 16;
+}
+
+message DownloadInfo {
+  optional string base_res_download_url = 1;
+  optional string advanced_res_download_url = 2;
+}
+
+message ExtButtonInfo {
+  optional bool enable_button = 1;
+  optional string icon_url = 2;
+  optional string icon_scheme = 3;
+  optional uint32 max_line_length = 4;
+}

@@ -1,0 +1,42 @@
+syntax = "proto2";
+
+package message.v2;
+
+import "message/v2/nt_message.proto";
+
+message SsoC2CRecallMsgReq {
+  optional uint32 type = 1;
+  optional string target_uid = 3;
+  optional SsoC2CRecallMsgReqInfo info = 4;
+  optional SsoC2CRecallMsgReqSettings settings = 5;
+  optional bool field6 = 6;
+}
+
+message SsoC2CRecallMsgReqInfo {
+  optional uint64 sequence = 1;
+  optional uint32 random = 2;
+  optional uint64 message_id = 3;
+  optional uint32 timestamp = 4;
+  optional uint32 field5 = 5;
+  optional uint64 client_sequence = 6;
+}
+
+message SsoC2CRecallMsgReqSettings {
+  optional bool field1 = 1;
+  optional bool field2 = 2;
+}
+
+message SsoGetC2CMsgReq {
+  optional int64 peer_uin = 1;
+  optional string peer_uid = 2;
+  optional uint64 start_sequence = 3;
+  optional uint64 end_sequence = 4;
+}
+
+message SsoGetC2CMsgRsp {
+  optional uint32 retcode = 1;
+  optional string message = 2;
+  optional uint64 start_sequence = 3;
+  optional uint64 end_sequence = 4;
+  repeated CommonMessage messages = 7;
+}

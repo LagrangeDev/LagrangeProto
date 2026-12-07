@@ -1,0 +1,14 @@
+syntax = "proto2";
+
+package service.v2;
+
+message D102AReqBody {
+  repeated string domain = 1;
+}
+
+message D102ARspBody {
+  map<string, string> ps_keys = 1;
+  optional int32 key_type = 2;
+  optional string client_key = 3;
+  optional uint32 expiration = 4;
+}

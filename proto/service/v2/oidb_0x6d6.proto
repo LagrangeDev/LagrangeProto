@@ -1,0 +1,144 @@
+syntax = "proto2";
+
+package service.v2;
+
+message DeleteFileReqBody {
+  optional uint64 uint64_group_code = 1;
+  optional uint32 uint32_app_id = 2;
+  optional uint32 uint32_bus_id = 3;
+  optional string str_parent_folder_id = 4;
+  optional string str_file_id = 5;
+  optional uint32 uint32_msgdb_seq = 6;
+  optional uint32 uint32_msg_rand = 7;
+}
+
+message DeleteFileRspBody {
+  optional int64 int32_ret_code = 1;
+  optional string str_ret_msg = 2;
+  optional string str_client_wording = 3;
+}
+
+message DownloadFileReqBody {
+  optional uint64 uint64_group_code = 1;
+  optional uint32 uint32_app_id = 2;
+  optional uint32 uint32_bus_id = 3;
+  optional string str_file_id = 4;
+  optional bool bool_thumbnail_req = 5;
+  optional uint32 uint32_url_type = 6;
+  optional bool bool_preview_req = 7;
+  optional uint32 uint32_src = 8;
+}
+
+message DownloadFileRspBody {
+  optional int64 int32_ret_code = 1;
+  optional string str_ret_msg = 2;
+  optional string str_client_wording = 3;
+  optional string str_download_ip = 4;
+  optional string str_download_dns = 5;
+  optional bytes bytes_download_url = 6;
+  optional bytes bytes_sha = 7;
+  optional bytes bytes_sha3 = 8;
+  optional bytes bytes_md5 = 9;
+  optional bytes bytes_cookie_val = 10;
+  optional string str_save_file_name = 11;
+  optional uint32 uint32_preview_port = 12;
+  optional string str_download_dns_https = 13;
+  optional uint32 uint32_preview_port_https = 14;
+}
+
+message MoveFileReqBody {
+  optional uint64 uint64_group_code = 1;
+  optional uint32 uint32_app_id = 2;
+  optional uint32 uint32_bus_id = 3;
+  optional string str_file_id = 4;
+  optional string str_parent_folder_id = 5;
+  optional string str_dest_folder_id = 6;
+}
+
+message MoveFileRspBody {
+  optional int64 int32_ret_code = 1;
+  optional string str_ret_msg = 2;
+  optional string str_client_wording = 3;
+  optional string str_parent_folder_id = 4;
+}
+
+message RenameFileReqBody {
+  optional uint64 uint64_group_code = 1;
+  optional uint32 uint32_app_id = 2;
+  optional uint32 uint32_bus_id = 3;
+  optional string str_file_id = 4;
+  optional string str_parent_folder_id = 5;
+  optional string str_new_file_name = 6;
+}
+
+message RenameFileRspBody {
+  optional int64 int32_ret_code = 1;
+  optional string str_ret_msg = 2;
+  optional string str_client_wording = 3;
+}
+
+message D6D6ReqBody {
+  optional UploadFileReqBody upload_file_req = 1;
+  optional ResendReqBody resend_file_req = 2;
+  optional DownloadFileReqBody download_file_req = 3;
+  optional DeleteFileReqBody delete_file_req = 4;
+  optional RenameFileReqBody rename_file_req = 5;
+  optional MoveFileReqBody move_file_req = 6;
+}
+
+message ResendReqBody {
+  optional uint64 uint64_group_code = 1;
+  optional uint32 uint32_app_id = 2;
+  optional uint32 uint32_bus_id = 3;
+  optional string str_file_id = 4;
+  optional bytes bytes_sha = 5;
+}
+
+message ResendRspBody {
+  optional int64 int32_ret_code = 1;
+  optional string str_ret_msg = 2;
+  optional string str_client_wording = 3;
+  optional string str_upload_ip = 4;
+  optional bytes bytes_file_key = 5;
+  optional bytes bytes_check_key = 6;
+}
+
+message D6D6RspBody {
+  optional UploadFileRspBody upload_file_rsp = 1;
+  optional ResendRspBody resend_file_rsp = 2;
+  optional DownloadFileRspBody download_file_rsp = 3;
+  optional DeleteFileRspBody delete_file_rsp = 4;
+  optional RenameFileRspBody rename_file_rsp = 5;
+  optional MoveFileRspBody move_file_rsp = 6;
+}
+
+message UploadFileReqBody {
+  optional uint64 uint64_group_code = 1;
+  optional uint32 uint32_app_id = 2;
+  optional uint32 uint32_bus_id = 3;
+  optional uint32 uint32_entrance = 4;
+  optional string str_parent_folder_id = 5;
+  optional string str_file_name = 6;
+  optional string str_local_path = 7;
+  optional uint64 uint64_file_size = 8;
+  optional bytes bytes_sha = 9;
+  optional bytes bytes_sha3 = 10;
+  optional bytes bytes_md5 = 11;
+  optional bool bool_support_multi_upload = 12;
+}
+
+message UploadFileRspBody {
+  optional int64 int32_ret_code = 1;
+  optional string str_ret_msg = 2;
+  optional string str_client_wording = 3;
+  optional string str_upload_ip = 4;
+  optional string str_server_dns = 5;
+  optional uint32 uint32_bus_id = 6;
+  optional string str_file_id = 7;
+  optional bytes bytes_file_key = 8;
+  optional bytes bytes_check_key = 9;
+  optional bool bool_file_exist = 10;
+  repeated string str_upload_ip_lan_v4 = 12;
+  repeated string str_upload_ip_lan_v6 = 13;
+  optional uint32 uint32_upload_port = 14;
+}

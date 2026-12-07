@@ -1,0 +1,79 @@
+syntax = "proto2";
+
+package service.v2;
+
+message D89AReqBody {
+  optional int64 group_code = 1;
+  optional D89AReqBodyGroupInfo group = 2;
+  optional int64 original_operator_uin = 3;
+  optional uint32 req_group_open_appid = 4;
+}
+
+message D89ARspBody {
+  optional int64 group_code = 1;
+  optional string error_info = 2;
+}
+
+message D89AReqBodyGroupExInfoOnly {
+  optional uint32 tribe_id = 1;
+  optional uint32 money_for_add_group = 2;
+}
+
+message D89AReqBodyGroupGeoInfo {
+  optional uint32 city_id = 1;
+  optional uint64 longitude = 2;
+  optional uint64 latitude = 3;
+  optional string geo_content = 4;
+  optional uint64 poi_id = 5;
+}
+
+message D89AReqBodyGroupNewGuidelinesInfo {
+  optional bool enabled = 1;
+  optional string content = 2;
+}
+
+message D89AReqBodyGroupInfo {
+  optional uint32 group_ext_adm_num = 1;
+  optional uint32 flag = 2;
+  optional string group_name = 3;
+  optional string group_memo = 4;
+  optional string group_finger_memo = 5;
+  optional string group_aio_skin_url = 6;
+  optional string group_board_skin_url = 7;
+  optional string group_cover_skin_url = 8;
+  optional uint32 group_grade = 9;
+  optional uint32 active_member_num = 10;
+  optional uint32 certification_type = 11;
+  optional string certification_text = 12;
+  optional string group_rich_finger_memo = 13;
+  optional D89AReqBodyGroupNewGuidelinesInfo group_new_guidelines = 14;
+  optional uint32 group_face = 15;
+  optional uint32 add_option = 16;
+  optional uint32 shutup_time = 17;
+  optional uint32 group_type_flag = 18;
+  repeated string group_tag = 19;
+  optional D89AReqBodyGroupGeoInfo group_geo = 20;
+  optional uint32 group_class_ext = 21;
+  optional string group_class_text = 22;
+  optional uint32 app_privilege_flag = 23;
+  optional uint32 app_privilege_mask = 24;
+  optional D89AReqBodyGroupExInfoOnly group_ex_info = 25;
+  optional uint32 group_sec_level = 26;
+  optional uint32 group_sec_level_info = 27;
+  optional int64 subscription_uin = 28;
+  optional uint32 allow_member_invite = 29;
+  optional string group_question = 30;
+  optional string group_answer = 31;
+  optional uint32 group_flag_ext3 = 32;
+  optional uint32 group_flag_ext3_mask = 33;
+  optional uint32 group_open_appid = 34;
+  optional uint32 no_finger_open_flag = 35;
+  optional uint32 no_code_finger_open_flag = 36;
+  optional int64 root_id = 37;
+  optional uint32 msg_limit_frequency = 38;
+  optional uint32 hl_guild_appid = 39;
+  optional uint32 hl_guild_sub_type = 40;
+  optional uint32 hl_guild_orgid = 41;
+  optional uint32 group_flag_ext4 = 42;
+  optional uint32 group_flag_ext4_mask = 43;
+}

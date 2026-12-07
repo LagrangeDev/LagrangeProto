@@ -1,0 +1,15 @@
+syntax = "proto2";
+
+package notify.v2;
+
+message FriendRequest {
+  optional FriendRequestInfo info = 1;
+}
+
+message FriendRequestInfo {
+  optional string target_uid = 1;
+  optional string source_uid = 2;
+  optional string new_source = 5;
+  optional string message = 10;
+  optional string source = 11;
+}

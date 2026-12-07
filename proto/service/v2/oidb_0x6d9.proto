@@ -1,0 +1,95 @@
+syntax = "proto2";
+
+package service.v2;
+
+import "message/v2/group_file.proto";
+
+message CopyFromReqBody {
+  optional uint64 group_code = 1;
+  optional uint32 app_id = 2;
+  optional uint32 src_bus_id = 3;
+  optional bytes src_parent_folder = 4;
+  optional bytes src_file_path = 5;
+  optional uint32 dst_bus_id = 6;
+  optional bytes dst_folder_id = 7;
+  optional uint64 file_size = 8;
+  optional string local_path = 9;
+  optional string file_name = 10;
+  optional uint64 src_uin = 11;
+  optional bytes md5 = 12;
+}
+
+message CopyFromRspBody {
+  optional int64 ret_code = 1;
+  optional string ret_msg = 2;
+  optional string client_wording = 3;
+  optional bytes save_file_path = 4;
+  optional uint32 bus_id = 5;
+}
+
+message CopyToReqBody {
+  optional uint64 group_code = 1;
+  optional uint32 app_id = 2;
+  optional uint32 src_bus_id = 3;
+  optional string src_file_id = 4;
+  optional uint32 dst_bus_id = 5;
+  optional uint64 dst_uin = 6;
+  optional string new_file_name = 40;
+  optional bytes tim_cloud_pdir_key = 100;
+  optional bytes tim_cloud_ppdir_key = 101;
+  optional bytes tim_cloud_extension_info = 102;
+  optional uint32 tim_file_exist_option = 103;
+}
+
+message CopyToRspBody {
+  optional int64 ret_code = 1;
+  optional string ret_msg = 2;
+  optional string client_wording = 3;
+  optional string save_file_path = 4;
+  optional uint32 bus_id = 5;
+  optional string file_name = 40;
+}
+
+message FeedsReqBody {
+  optional uint64 group_code = 1;
+  optional uint32 app_id = 2;
+  repeated message.v2.FeedsInfo feeds_info_list = 3;
+  optional uint32 multi_send_seq = 4;
+}
+
+message FeedsRspBody {
+  optional int64 ret_code = 1;
+  optional string ret_msg = 2;
+  optional string client_wording = 3;
+  repeated message.v2.FeedsResult feeds_result_list = 4;
+  optional uint32 svr_busy_wait_time = 5;
+}
+
+message D6D9ReqBody {
+  optional TransFileReqBody trans_file_req = 1;
+  optional CopyFromReqBody copy_from_req = 2;
+  optional CopyToReqBody copy_to_req = 3;
+  optional FeedsReqBody feeds_info_req = 5;
+}
+
+message D6D9RspBody {
+  optional TransFileRspBody trans_file_rsp = 1;
+  optional CopyFromRspBody copy_from_rsp = 2;
+  optional CopyToRspBody copy_to_rsp = 3;
+  optional FeedsRspBody feeds_info_rsp = 5;
+}
+
+message TransFileReqBody {
+  optional uint64 group_code = 1;
+  optional uint32 app_id = 2;
+  optional uint32 bus_id = 3;
+  optional string file_id = 4;
+}
+
+message TransFileRspBody {
+  optional int64 ret_code = 1;
+  optional string ret_msg = 2;
+  optional string client_wording = 3;
+  optional uint32 save_bus_id = 4;
+  optional string save_file_path = 5;
+}

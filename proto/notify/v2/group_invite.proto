@@ -1,0 +1,13 @@
+syntax = "proto2";
+
+package notify.v2;
+
+message GroupInvite {
+  optional GroupInviteBody body = 1;
+}
+
+message GroupInviteBody {
+  optional int64 group_uin = 1;
+  optional string target_uid = 5;
+  optional string inviter_uid = 6;
+}

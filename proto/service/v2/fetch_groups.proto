@@ -1,0 +1,94 @@
+syntax = "proto2";
+
+package service.v2;
+
+message FetchGroupsRequest {
+  optional FetchGroupsRequestConfig config = 1;
+}
+
+message FetchGroupsRequestConfig {
+  optional FetchGroupsRequestConfig1 config1 = 1;
+  optional FetchGroupsRequestConfig2 config2 = 2;
+  optional FetchGroupsRequestConfig3 config3 = 3;
+}
+
+message FetchGroupsRequestConfig1 {
+  optional bool group_owner = 1;
+  optional bool field2 = 2;
+  optional bool member_max = 3;
+  optional bool member_count = 4;
+  optional bool group_name = 5;
+  optional bool field8 = 8;
+  optional bool field9 = 9;
+  optional bool field10 = 10;
+  optional bool field11 = 11;
+  optional bool field12 = 12;
+  optional bool field13 = 13;
+  optional bool field14 = 14;
+  optional bool field15 = 15;
+  optional bool field16 = 16;
+  optional bool field17 = 17;
+  optional bool field18 = 18;
+  optional bool question = 19;
+  optional bool field20 = 20;
+  optional bool field22 = 22;
+  optional bool field23 = 23;
+  optional bool field24 = 24;
+  optional bool field25 = 25;
+  optional bool field26 = 26;
+  optional bool field27 = 27;
+  optional bool field28 = 28;
+  optional bool field29 = 29;
+  optional bool field30 = 30;
+  optional bool field31 = 31;
+  optional bool field32 = 32;
+  optional bool field5001 = 5001;
+  optional bool field5002 = 5002;
+  optional bool field5003 = 5003;
+}
+
+message FetchGroupsRequestConfig2 {
+  optional bool field1 = 1;
+  optional bool field2 = 2;
+  optional bool field3 = 3;
+  optional bool field4 = 4;
+  optional bool field5 = 5;
+  optional bool field6 = 6;
+  optional bool field7 = 7;
+  optional bool field8 = 8;
+}
+
+message FetchGroupsRequestConfig3 {
+  optional bool field5 = 5;
+  optional bool field6 = 6;
+}
+
+message FetchGroupsResponse {
+  repeated FetchGroupsResponseGroup groups = 2;
+}
+
+message FetchGroupsResponseGroup {
+  optional int64 group_uin = 3;
+  optional FetchGroupsResponseGroupInfo info = 4;
+  optional FetchGroupsResponseCustomInfo custom_info = 5;
+}
+
+message FetchGroupsResponseGroupInfo {
+  optional FetchGroupsResponseMember group_owner = 1;
+  optional uint32 created_time = 2;
+  optional uint32 member_max = 3;
+  optional uint32 member_count = 4;
+  optional string group_name = 5;
+  optional string description = 18;
+  optional string question = 19;
+  optional string announcement = 30;
+}
+
+message FetchGroupsResponseCustomInfo {
+  optional int64 last_speak_time = 1;
+  optional uint32 lastest_seq = 5;
+}
+
+message FetchGroupsResponseMember {
+  optional string remark = 3;
+}

@@ -1,0 +1,123 @@
+syntax = "proto2";
+
+package message.v2;
+
+import "message/v2/element.proto";
+
+message PbSendMsgReq {
+  optional SendRoutingHead routing_head = 1;
+  optional SendContentHead content_head = 2;
+  optional MessageBody message_body = 3;
+  optional uint64 client_sequence = 4;
+  optional uint32 random = 5;
+}
+
+message PbSendMsgResp {
+  optional int32 result = 1;
+  optional string err_msg = 2;
+  optional int64 send_time = 3;
+  optional uint32 msg_info_flag = 10;
+  optional uint64 sequence = 11;
+  optional uint64 client_sequence = 14;
+}
+
+message SendContentHead {
+  optional uint32 pkg_num = 1;
+  optional uint32 pkg_index = 2;
+  optional uint32 div_seq = 3;
+  optional uint32 auto_reply = 4;
+}
+
+message SendRoutingHead {
+  optional C2C c2_c = 1;
+  optional Grp group = 2;
+  optional Trans0X211 trans0_x211 = 15;
+}
+
+message C2C {
+  optional int64 peer_uin = 1;
+  optional string peer_uid = 2;
+}
+
+message Grp {
+  optional int64 group_uin = 1;
+}
+
+message Trans0X211 {
+  optional int64 to_uin = 1;
+  optional uint32 cc_cmd = 2;
+  optional string uid = 8;
+}
+
+message MsgPush {
+  optional CommonMessage common_message = 1;
+  optional bool push_notify_flag = 5;
+}
+
+message CommonMessage {
+  optional RoutingHead routing_head = 1;
+  optional ContentHead content_head = 2;
+  optional MessageBody message_body = 3;
+}
+
+message ContentHead {
+  optional int32 type = 1;
+  optional int32 sub_type = 2;
+  optional int32 c2_c_command = 3;
+  optional uint32 random = 4;
+  optional uint64 sequence = 5;
+  optional int64 time = 6;
+  optional int32 pkg_num = 7;
+  optional int32 pkg_index = 8;
+  optional int32 div_seq = 9;
+  optional int32 auto_reply = 10;
+  optional uint64 client_sequence = 11;
+  optional uint64 msg_uid = 12;
+}
+
+message RoutingHead {
+  optional int64 from_uin = 1;
+  optional string from_uid = 2;
+  optional int32 from_app_id = 3;
+  optional int32 from_inst_id = 4;
+  optional int64 to_uin = 5;
+  optional string to_uid = 6;
+  optional CommonC2C common_c2_c = 7;
+  optional CommonGroup group = 8;
+}
+
+message CommonC2C {
+  optional int32 c2_c_type = 1;
+  optional int32 service_type = 2;
+  optional bytes sig = 3;
+  optional int64 from_tiny_id = 4;
+  optional int64 to_tiny_id = 5;
+  optional string name = 6;
+}
+
+message CommonGroup {
+  optional int64 group_code = 1;
+  optional int32 group_type = 2;
+  optional int64 group_info_seq = 3;
+  optional string group_card = 4;
+  optional int32 group_card_type = 5;
+  optional int32 group_level = 6;
+  optional string group_name = 7;
+  optional bytes ext_group_key_info = 8;
+  optional int32 msg_flag = 9;
+}
+
+message MessageBody {
+  optional RichText rich_text = 1;
+  optional bytes msg_content = 2;
+  optional bytes msg_encrypt_content = 3;
+}
+
+message RichText {
+  optional Attr attr = 1;
+  repeated Elem elems = 2;
+  optional NotOnlineFile not_online_file = 3;
+  optional Ptt ptt = 4;
+  optional TmpPtt tmp_ptt = 5;
+  optional Trans211TmpMsg trans211_tmp_msg = 6;
+}

@@ -1,0 +1,286 @@
+syntax = "proto2";
+
+package message.v2;
+
+import "message/v2/common_elem.proto";
+
+message Attr {
+  optional int32 code_page = 1;
+  optional int32 time = 2;
+  optional int32 play_mode_random = 3;
+  optional int32 color = 4;
+  optional int32 size = 5;
+  optional int32 tab_effect = 6;
+  optional int32 char_set = 7;
+  optional int32 pitch_and_family = 8;
+  optional string font_name = 9;
+  optional bytes reserve_data = 10;
+}
+
+message NotOnlineFile {
+  optional uint32 file_type = 1;
+  optional bytes sig = 2;
+  optional string file_uuid = 3;
+  optional bytes file_md5 = 4;
+  optional string file_name = 5;
+  optional uint64 file_size = 6;
+  optional bytes note = 7;
+  optional uint32 reserved = 8;
+  optional uint32 sub_cmd = 9;
+  optional uint32 micro_cloud = 10;
+  repeated bytes file_urls = 11;
+  optional uint32 download_flag = 12;
+  optional uint32 danger_level = 50;
+  optional uint32 life_time = 51;
+  optional uint32 upload_time = 52;
+  optional uint32 abs_file_type = 53;
+  optional uint32 client_type = 54;
+  optional uint32 expire_time = 55;
+  optional bytes pb_reserve = 56;
+  optional string file_id_crc_media = 57;
+}
+
+message Ptt {
+  optional uint32 file_type = 1;
+  optional uint64 src_uin = 2;
+  optional bytes file_uuid = 3;
+  optional bytes file_md5 = 4;
+  optional string file_name = 5;
+  optional uint32 file_size = 6;
+  optional bytes reserve = 7;
+  optional uint32 file_id = 8;
+  optional uint32 server_ip = 9;
+  optional uint32 server_port = 10;
+  optional bool valid = 11;
+  optional bytes signature = 12;
+  optional bytes shortcut = 13;
+  optional string file_key = 14;
+  optional uint32 magic_ptt_index = 15;
+  optional uint32 voice_switch = 16;
+  optional bytes ptt_url = 17;
+  optional bytes group_file_key = 18;
+  optional uint32 time = 19;
+  optional bytes down_para = 20;
+  optional uint32 format = 29;
+  optional bytes pb_reserve = 30;
+  repeated bytes ptt_urls = 31;
+  optional uint32 download_flag = 32;
+}
+
+message TmpPtt {
+  optional uint32 file_type = 1;
+  optional bytes file_uuid = 2;
+  optional bytes file_md5 = 3;
+  optional bytes file_name = 4;
+  optional uint32 file_size = 5;
+  optional uint32 ptt_times = 6;
+  optional uint32 user_type = 7;
+  optional uint32 ptt_trans_flag = 8;
+  optional uint32 busi_type = 9;
+  optional uint64 msg_id = 10;
+  optional bytes pb_reserve = 30;
+  optional bytes ptt_encode_data = 31;
+}
+
+message Trans211TmpMsg {
+  optional bytes msg_body = 1;
+  optional uint32 c2_c_cmd = 2;
+}
+
+message Elem {
+  optional Text text = 1;
+  optional Face face = 2;
+  optional NotOnlineImage not_online_image = 4;
+  optional TransElem trans_elem_info = 5;
+  optional CustomFace custom_face = 8;
+  optional RichMsg rich_msg = 12;
+  optional VideoFile video_file = 19;
+  optional SourceMsg src_msg = 45;
+  optional LightAppElem light_app_elem = 51;
+  optional CommonElem common_elem = 53;
+}
+
+message Text {
+  optional string text_msg = 1;
+  optional bytes attr6_buf = 3;
+  optional TextResvAttr pb_reserve = 12;
+
+  message TextResvAttr {
+    optional uint32 at_type = 3;
+    optional uint64 at_uin = 4;
+    optional uint64 at_tinyid = 5;
+    optional ChannelInfo at_channel_info = 8;
+    optional string at_nt_uid = 9;
+    optional TextLinkPreview link_preview = 14;
+
+    message ChannelInfo {
+      optional uint64 channel_id = 2;
+    }
+
+    message TextLinkPreview {
+      optional string title = 1;
+      optional string desc = 2;
+      optional bytes icon = 3;
+      optional bool is_default_picture = 4;
+    }
+  }
+}
+
+message Face {
+  optional int32 index = 1;
+}
+
+message NotOnlineImage {
+  optional bytes file_path = 1;
+  optional uint32 file_size = 2;
+  optional bytes file_sub_id = 3;
+  optional uint32 pic_img_type = 5;
+  optional bytes file_md5 = 7;
+  optional uint32 pic_height = 8;
+  optional uint32 pic_width = 9;
+  optional bytes file_uuid = 10;
+  optional string thumb_url = 12;
+  optional uint32 original_flag = 13;
+  optional string big_url = 14;
+  optional string orig_url = 15;
+  optional uint32 index = 18;
+  optional uint32 thumb_width = 21;
+  optional uint32 thumb_height = 22;
+  optional uint32 file_id = 23;
+  optional string url400 = 26;
+  optional ImageReserve pb_reserve = 29;
+}
+
+message TransElem {
+  optional uint32 elem_type = 1;
+  optional bytes elem_value = 2;
+}
+
+message CustomFace {
+  optional string file_uuid = 2;
+  optional uint32 file_id = 7;
+  optional int32 server_ip = 8;
+  optional int32 server_port = 9;
+  optional bytes file_md5 = 13;
+  optional string thumb_url = 14;
+  optional string big_url = 15;
+  optional string orig_url = 16;
+  optional int32 pic_img_type = 20;
+  optional int32 index = 21;
+  optional int32 pic_width = 22;
+  optional int32 pic_height = 23;
+  optional uint32 file_size = 25;
+  optional int32 original_flag = 26;
+  optional int32 thumb_width = 27;
+  optional int32 thumb_height = 28;
+  optional ImageReserve pb_reserve = 34;
+}
+
+message RichMsg {
+  optional bytes bytes_template1 = 1;
+  optional uint32 service_id = 2;
+  optional bytes bytes_msg_resid = 3;
+  optional uint32 rand = 4;
+  optional uint32 seq = 5;
+  optional uint32 flags = 6;
+}
+
+message VideoFile {
+  optional string file_uuid = 1;
+  optional bytes file_md5 = 2;
+  optional string file_name = 3;
+  optional int32 file_format = 4;
+  optional uint32 video_duration = 5;
+  optional uint32 file_size = 6;
+  optional uint32 thumb_width = 7;
+  optional uint32 thumb_height = 8;
+  optional bytes thumb_file_md5 = 9;
+  optional uint32 thumb_file_size = 11;
+  optional int32 busi_type = 12;
+  optional bool bool_support_progressive = 15;
+  optional int32 sub_busi_type = 18;
+  optional int32 video_attr = 19;
+  optional VideoFileReserve pb_reserve = 24;
+  message VideoFileReserve {
+    optional bytes hot_icon = 1;
+    optional string hot_title = 2;
+    optional string hot_url = 3;
+    optional bytes animoji_model_id = 10;
+    optional uint32 embed_video = 15;
+    optional uint32 source_codec_format = 16;
+  }
+}
+
+message SourceMsg {
+  repeated uint64 orig_seqs = 1;
+  optional uint64 sender_uin = 2;
+  optional uint32 time = 3;
+  optional uint32 flag = 4;
+  repeated bytes elems = 5;
+  optional uint32 type = 6;
+  optional bytes rich_msg = 7;
+  optional SourceMsgResvAttr pb_reserve = 8;
+  optional bytes src_msg = 9;
+  optional uint64 to_uin = 10;
+  optional bytes troop_name = 11;
+
+  message SourceMsgResvAttr {
+    optional uint32 ori_msg_type = 2;
+    optional uint64 source_msg_id = 3;
+    optional string sender_uid = 6;
+    optional string receiver_uid = 7;
+  }
+}
+
+message LightAppElem {
+  optional bytes bytes_data = 1;
+  optional bytes bytes_msg_resid = 2;
+}
+
+message FileExtra {
+  optional NotOnlineFile file = 1;
+}
+
+message GroupFileExtra {
+  optional uint32 field1 = 1;
+  optional string file_name = 2;
+  optional string display = 3;
+  optional GroupFileExtraInner inner = 7;
+}
+
+message GroupFileExtraInner {
+  optional GroupFileExtraInfo info = 2;
+}
+
+message GroupFileExtraInfo {
+  optional uint32 bus_id = 1;
+  optional string file_id = 2;
+  optional int64 file_size = 3;
+  optional string file_name = 4;
+  optional uint32 field5 = 5;
+  optional string field7 = 7;
+  optional string file_md5 = 8;
+}
+
+message ImageReserve {
+  optional uint32 pic_sub_type = 1;
+  optional uint32 emoji_mall_package_id = 3;
+  optional uint32 emoji_mall_emoji_id = 4;
+  optional string text_summary = 9;
+  optional uint32 emoji_from = 10;
+  optional bytes download_index = 20;
+  optional ImageZPlanInfo zplan_info = 21;
+  optional bytes origin_pic_video_md5 = 31;
+  optional uint32 emoji_aigc_template_id = 34;
+  optional uint32 field_35 = 35;
+  optional bytes pic_ext_biz_info_wire = 36;
+}
+
+message ImageZPlanInfo {
+  optional uint32 emoji_zplan_action_id = 1;
+  optional string emoji_zplan_action_name = 2;
+  optional uint32 emoji_zplan_player_number = 3;
+  optional uint32 emoji_zplan_action_type = 4;
+  optional uint64 emoji_zplan_peer_uid = 5;
+  optional bytes emoji_zplan_bytes_reserve_info = 7;
+}

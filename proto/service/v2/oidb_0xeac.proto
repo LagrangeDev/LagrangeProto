@@ -1,0 +1,16 @@
+syntax = "proto2";
+
+package service.v2;
+
+message EACReqBody {
+  optional uint64 group_uin = 1;
+  optional uint64 sequence = 2;
+  optional uint32 random = 3;
+}
+
+message EACRspBody {
+  optional string wording = 1;
+  optional uint64 digest_uin = 2;
+  optional uint32 digest_time = 3;
+  optional uint32 error_code = 10;
+}

@@ -1,0 +1,71 @@
+syntax = "proto2";
+
+package login.v2;
+
+message QrLogin {
+  optional uint32 scan_result = 1;
+  optional SafeInfo safe_info = 2;
+  optional RiskInfo risk_info = 3;
+  optional RejectInfo reject_info = 4;
+  optional TipsCtrl tips_ctrl = 5;
+  optional AutoRenewTicketInfo auto_renew_ticket_info = 6;
+}
+
+message SafeInfo {
+  optional string tips_template = 1;
+  optional string login_loc = 2;
+  optional string app_name = 3;
+  optional string new_tips_template = 4;
+}
+
+message RiskInfo {
+  optional string tips_template = 1;
+  optional string login_loc = 2;
+  optional string app_name = 3;
+  optional string new_tips_template = 4;
+}
+
+message RejectInfo {
+  optional string tips = 1;
+}
+
+message AutoRenewTicketInfo {
+  optional bool is_show_switch = 1;
+  optional bool is_open_switch = 2;
+  optional string tips_title = 3;
+  optional string tips_template = 4;
+}
+
+message TipsCtrl {
+  optional uint32 normal_tips_color = 1;
+  optional bool sec_check = 2;
+  optional string sec_check_tips = 3;
+  optional uint32 sec_tips_color = 4;
+}
+
+message DevInfo {
+  optional string dev_type = 1;
+  optional string dev_name = 2;
+}
+
+message GenInfo {
+  optional uint32 client_type = 1;
+  optional uint32 client_ver = 2;
+  optional uint32 client_appid = 3;
+  optional uint32 field6 = 6;
+}
+
+message QrExtInfo {
+  optional DevInfo dev_info = 1;
+  optional string qr_url = 2;
+  optional string qr_sig = 3;
+  optional GenInfo gen_info = 4;
+}
+
+message ScanExtInfo {
+  optional bytes guid = 1;
+  optional string imei = 2;
+  optional uint32 scan_scene = 3;
+  optional bool allow_auto_renew_ticket = 4;
+  optional bool invalid_gen_ticket = 5;
+}

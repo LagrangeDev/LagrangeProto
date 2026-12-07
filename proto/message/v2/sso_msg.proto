@@ -1,0 +1,64 @@
+syntax = "proto2";
+
+package message.v2;
+
+import "message/v2/nt_message.proto";
+
+message SsoGetGroupMsg {
+  optional SsoGetGroupMsgInfo info = 1;
+  optional uint32 filter = 2;
+}
+
+message SsoGetGroupMsgInfo {
+  optional int64 group_uin = 1;
+  optional uint64 start_sequence = 2;
+  optional uint64 end_sequence = 3;
+}
+
+message SsoGetGroupMsgRsp {
+  optional uint32 ret_code = 1;
+  optional string error_msg = 2;
+  optional SsoGetGroupMsgRspBody body = 3;
+}
+
+message SsoGetGroupMsgRspBody {
+  optional uint32 retcode = 1;
+  optional string message = 2;
+  optional uint32 group_uin = 3;
+  optional uint64 start_sequence = 4;
+  optional uint64 end_sequence = 5;
+  repeated CommonMessage messages = 6;
+}
+
+message SsoGetRoamMsgReq {
+  optional string peer_uid = 1;
+  optional uint32 time = 2;
+  optional uint32 random = 3;
+  optional uint32 count = 4;
+  optional uint32 direction = 5;
+}
+
+message SsoGetRoamMsgRsp {
+  optional string peer_uid = 3;
+  optional bool is_complete = 4;
+  optional uint32 timestamp = 5;
+  optional uint32 random = 6;
+  repeated CommonMessage messages = 7;
+}
+
+message SsoGroupRecallMsgReq {
+  optional uint32 type = 1;
+  optional int64 group_uin = 2;
+  optional SsoGroupRecallMsgReqField3 field3 = 3;
+  optional SsoGroupRecallMsgReqField4 field4 = 4;
+}
+
+message SsoGroupRecallMsgReqField3 {
+  optional uint64 sequence = 1;
+  optional uint32 random = 2;
+  optional uint32 field3 = 3;
+}
+
+message SsoGroupRecallMsgReqField4 {
+  optional uint32 field1 = 1;
+}

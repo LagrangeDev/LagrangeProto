@@ -1,0 +1,64 @@
+syntax = "proto2";
+
+package message.v2;
+
+import "message/v2/nt_message.proto";
+
+message PbMultiMsgTransmit {
+  repeated CommonMessage messages = 1;
+  repeated PbMultiMsgItem items = 2;
+}
+
+message PbMultiMsgItem {
+  optional string file_name = 1;
+  optional PbMultiMsgNew buffer = 2;
+}
+
+message PbMultiMsgNew {
+  repeated CommonMessage msg = 1;
+}
+
+message LongMsgInterfaceReq {
+  optional LongMsgRecvReq recv_req = 1;
+  optional LongMsgSendReq send_req = 2;
+  optional LongMsgAttr attr = 15;
+}
+
+message LongMsgInterfaceRsp {
+  optional LongMsgRecvRsp recv_rsp = 1;
+  optional LongMsgSendRsp send_rsp = 2;
+  optional LongMsgAttr attr = 15;
+}
+
+message LongMsgAttr {
+  optional uint32 sub_cmd = 1;
+  optional uint32 client_type = 2;
+  optional uint32 platform = 3;
+  optional uint32 proxy_type = 4;
+}
+
+message LongMsgPeerInfo {
+  optional string peer_uid = 2;
+}
+
+message LongMsgRecvReq {
+  optional LongMsgPeerInfo peer_info = 1;
+  optional string res_id = 2;
+  optional uint32 msg_type = 3;
+}
+
+message LongMsgSendReq {
+  optional uint32 msg_type = 1;
+  optional LongMsgPeerInfo peer_info = 2;
+  optional int64 group_uin = 3;
+  optional bytes payload = 4;
+}
+
+message LongMsgSendRsp {
+  optional string res_id = 3;
+}
+
+message LongMsgRecvRsp {
+  optional string res_id = 3;
+  optional bytes payload = 4;
+}

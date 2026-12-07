@@ -1,0 +1,8 @@
+syntax = "proto2";
+
+package notify.v2;
+
+message Event0x20D {
+  optional uint64 sub_type = 1;
+  optional bytes body = 2;
+}

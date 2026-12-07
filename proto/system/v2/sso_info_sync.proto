@@ -1,0 +1,71 @@
+syntax = "proto2";
+
+package system.v2;
+
+message SsoC2CMsgCookie {
+  optional uint64 c2_c_last_msg_time = 1;
+}
+
+message SsoC2CSyncInfo {
+  optional SsoC2CMsgCookie c2_c_msg_cookie = 1;
+  optional uint64 c2_c_last_msg_time = 2;
+  optional SsoC2CMsgCookie last_c2_c_msg_cookie = 3;
+}
+
+message DeviceInfo {
+  optional string dev_name = 1;
+  optional string dev_type = 2;
+  optional string os_ver = 3;
+  optional string brand = 4;
+  optional string vendor_os_name = 5;
+}
+
+message OnlineBusinessInfo {
+  optional uint32 notify_switch = 1;
+  optional uint32 bind_uin_notify_switch = 2;
+}
+
+message RegisterInfo {
+  optional string guid = 1;
+  optional uint32 kick_pc = 2;
+  optional string build_ver = 3;
+  optional uint32 is_first_register_proxy_online = 4;
+  optional uint32 locale_id = 5;
+  optional DeviceInfo device_info = 6;
+  optional uint32 set_mute = 7;
+  optional uint32 register_vendor_type = 8;
+  optional uint32 reg_type = 9;
+  optional OnlineBusinessInfo business_info = 10;
+  optional uint32 battery_status = 11;
+  optional int32 field12 = 12;
+}
+
+message NormalConfig {
+  map<uint32, int32> int_cfg = 1;
+}
+
+message CurAppState {
+  optional uint32 is_delay_request = 1;
+  optional uint32 app_status = 2;
+  optional uint32 silence_status = 3;
+}
+
+message SsoInfoSyncRequest {
+  optional uint32 sync_flag = 1;
+  optional uint32 req_random = 2;
+  optional uint32 cur_active_status = 4;
+  optional uint64 group_last_msg_time = 5;
+  optional SsoC2CSyncInfo c2_c_sync_info = 6;
+  optional NormalConfig normal_config = 8;
+  optional RegisterInfo register_info = 9;
+  map<uint32, uint32> unknown = 10;
+  optional CurAppState app_state = 11;
+}
+
+message RegisterResponse {
+  optional string msg = 2;
+}
+
+message SsoSyncInfoResponse {
+  optional RegisterResponse register_response = 7;
+}

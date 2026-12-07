@@ -1,0 +1,64 @@
+syntax = "proto2";
+
+package service.v2;
+
+message OfflineFileUploadRequest {
+  optional uint32 command = 1;
+  optional int32 seq = 2;
+  optional ApplyUploadReqV3 upload = 19;
+  optional int32 business_id = 101;
+  optional int32 client_type = 102;
+  optional int32 flag_support_media_platform = 200;
+}
+
+message ApplyUploadReqV3 {
+  optional string sender_uid = 10;
+  optional string receiver_uid = 20;
+  optional uint32 file_size = 30;
+  optional string file_name = 40;
+  optional bytes md510_m_check_sum = 50;
+  optional bytes sha1_check_sum = 60;
+  optional string local_path = 70;
+  optional bytes md5_check_sum = 110;
+  optional bytes sha3_check_sum = 120;
+}
+
+message OfflineFileUploadResponse {
+  optional uint32 command = 1;
+  optional int32 seq = 2;
+  optional ApplyUploadRespV3 upload = 19;
+  optional int32 business_id = 101;
+  optional int32 client_type = 102;
+  optional int32 flag_support_media_platform = 200;
+}
+
+message ApplyUploadRespV3 {
+  optional int32 ret_code = 10;
+  optional string ret_msg = 20;
+  optional int64 total_space = 30;
+  optional int64 used_space = 40;
+  optional int64 uploaded_size = 50;
+  optional string upload_ip = 60;
+  optional string upload_domain = 70;
+  optional uint32 upload_port = 80;
+  optional string uuid = 90;
+  optional bytes upload_key = 100;
+  optional bool bool_file_exist = 110;
+  optional int32 pack_size = 120;
+  repeated string upload_ip_list = 130;
+  optional int32 upload_https_port = 140;
+  optional string upload_https_domain = 150;
+  optional string upload_dns = 160;
+  optional string upload_lanip = 170;
+  optional string file_id_crc = 200;
+  repeated Addr rtp_media_platform_upload_address = 210;
+  optional bytes media_platform_upload_key = 220;
+}
+
+message Addr {
+  optional uint32 out_ip = 1;
+  optional uint32 out_port = 2;
+  optional uint32 inner_ip = 3;
+  optional uint32 inner_port = 4;
+  optional uint32 ip_type = 5;
+}

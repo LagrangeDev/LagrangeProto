@@ -1,0 +1,30 @@
+syntax = "proto2";
+
+package service.v2;
+
+message FetchGroupExtraRequest {
+  optional int64 random = 1;
+  optional FetchGroupExtraRequestConfig config = 2;
+}
+
+message FetchGroupExtraRequestConfig {
+  optional int64 group_uin = 1;
+  optional FetchGroupExtraRequestConfigFlags flags = 2;
+}
+
+message FetchGroupExtraRequestConfigFlags {
+  optional bool latest_message_sequence = 22;
+}
+
+message FetchGroupExtraResponse {
+  optional FetchGroupExtraResponseInfo info = 1;
+}
+
+message FetchGroupExtraResponseInfo {
+  optional int64 group_uin = 1;
+  optional FetchGroupExtraResponseInfoResult result = 3;
+}
+
+message FetchGroupExtraResponseInfoResult {
+  optional int64 latest_message_sequence = 22;
+}

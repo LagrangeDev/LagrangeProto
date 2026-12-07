@@ -1,0 +1,38 @@
+syntax = "proto2";
+
+package message.v2;
+
+message CommonElem {
+  optional uint32 service_type = 1;
+  optional bytes pb_elem = 2;
+  optional uint32 business_type = 3;
+}
+
+// CommonElem.service_type = 33; business_type = 1
+message NewFace {
+  optional uint32 index = 1;
+  optional string text = 2;
+  optional string compat_text = 3;
+}
+
+// CommonElem.service_type = 37; business_type = normalized stickerType.
+/*
+ | stickerType | business_type |        |
+ |-------------|---------------|--------|
+ | 0           | 0             |        |
+ | 1(Super)    | 1             |        |
+ | 2(Random)   | 2             | 随机结果表情 |
+ | 3(Chain)    | 3             | 接龙表情   |
+ | ≥4          | 1             |        |
+*/
+message AnimatedFace {
+  optional string pack_id = 1;
+  optional string sticker_id = 2;
+  optional uint32 index = 3;
+  optional uint32 source_type = 4;
+  optional uint32 sticker_type = 5;
+  optional string result_id = 6;
+  optional string face_text = 7;
+  optional string surprise_id = 8;
+  optional uint32 random_type = 9;
+}

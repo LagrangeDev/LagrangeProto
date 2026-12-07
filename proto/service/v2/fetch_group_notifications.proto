@@ -1,0 +1,31 @@
+syntax = "proto2";
+
+package service.v2;
+
+message FetchGroupNotificationsRequest {
+  optional uint64 count = 1;
+  optional uint64 start_sequence = 2;
+}
+
+message FetchGroupNotificationsResponse {
+  repeated FetchGroupNotificationsResponseNotification group_notifications = 1;
+}
+
+message FetchGroupNotificationsResponseNotification {
+  optional uint64 sequence = 1;
+  optional uint64 type = 2;
+  optional uint64 state = 3;
+  optional FetchGroupNotificationsResponseNotificationGroup group = 4;
+  optional FetchGroupNotificationsResponseNotificationUser target = 5;
+  optional FetchGroupNotificationsResponseNotificationUser inviter = 6;
+  optional FetchGroupNotificationsResponseNotificationUser operator = 7;
+  optional string comment = 10;
+}
+
+message FetchGroupNotificationsResponseNotificationGroup {
+  optional int64 group_uin = 1;
+}
+
+message FetchGroupNotificationsResponseNotificationUser {
+  optional string uid = 1;
+}
