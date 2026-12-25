@@ -13,6 +13,6 @@ message Oidb {
 
   message OidbProperty {
     optional string key = 1;
-    optional string value = 2;
+    optional bytes value = 2;
   }
 }
