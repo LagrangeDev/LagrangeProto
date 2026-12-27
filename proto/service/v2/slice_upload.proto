@@ -11,7 +11,7 @@ message ReqBody {
 
 message SliceUploadReq {
   optional string file_uuid = 1;
-  optional string u_key = 2;
+  optional bytes ukey = 2;
   optional uint64 start_pos = 3;
   optional uint64 end_pos = 4;
   optional bytes range_sha1 = 5;
@@ -39,7 +39,7 @@ message RspBody {
 
 message SliceUploadRsp {
   optional string file_uuid = 1;
-  optional string ukey = 2;
+  optional bytes ukey = 2;
   optional uint64 next_offset = 3;
   optional uint64 file_size = 4;
   optional bytes slice_bitmap = 5;
